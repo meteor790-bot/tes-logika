@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Tes Pola Pikir & Logika | Analisis 4 Tipe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .test-header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      padding: 2rem 2rem 1.5rem;
+      color: white;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .sub {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .progress-section {
+      margin-top: 1.5rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .progress-bar-bg {
+      background: rgba(255,255,255,0.2);
+      border-radius: 40px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: #ffd700;
+      width: 0%;
+      height: 100%;
+      border-radius: 40px;
+      transition: width 0.3s ease;
+    }
+
+    .questions-area {
+      padding: 2rem;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .question-card {
+      background: #f9fafb;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      border: 2px solid #e5e7eb;
+      transition: all 0.2s;
+    }
+
+    .question-card:hover {
+      border-color: #c7d2fe;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .q-num {
+      background: #2a5298;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .status-badge.answered {
+      background: #10b981;
+      color: white;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: #1f2937;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option:hover {
+      border-color: #2a5298;
+      background: #f0f4ff;
+    }
+
+    .option.selected {
+      border-color: #2a5298;
+      background: #eef2ff;
+    }
+
+    .option input {
+      margin-right: 12px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #2a5298;
+    }
+
+    .option label {
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #374151;
+      flex: 1;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: #2a5298;
+      margin-right: 8px;
+    }
+
+    .submit-section {
+      padding: 1.5rem 2rem 2rem;
+      text-align: center;
+      background: white;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+    }
+
+    .result-card {
+      background: #f9fafb;
+      margin: 0 2rem 2rem;
+      padding: 1.8rem;
+      border-radius: 24px;
+      border-top: 4px solid #ffd700;
+    }
+
+    .result-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1e3c72;
+      text-align: center;
+    }
+
+    .dominant-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .score-box {
+      background: white;
+      padding: 1rem;
+      border-radius: 16px;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #2a5298;
+    }
+
+    .type-grid {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .type-item {
+      background: white;
+      padding: 0.8rem;
+      border-radius: 12px;
+    }
+
+    .type-name {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .percentage-bar-bg {
+      background: #e5e7eb;
+      border-radius: 20px;
+      height: 24px;
+      overflow: hidden;
+    }
+
+    .percentage-fill {
+      height: 100%;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .desc-box {
+      background: white;
+      padding: 1rem;
+      border-radius: 16px;
+      margin-top: 1rem;
+      border-left: 4px solid #ffd700;
+      line-height: 1.6;
+    }
+
+    .insight-tags {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .insight-tag {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .strength-weakness {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .strength, .weakness {
+      padding: 0.8rem;
+      border-radius: 12px;
+    }
+
+    .strength {
+      background: #d1fae5;
+      border-left: 4px solid #10b981;
+    }
+
+    .weakness {
+      background: #fee2e2;
+      border-left: 4px solid #ef4444;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      padding: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .questions-area {
+        padding: 1rem;
+      }
+      .question-card {
+        padding: 1rem;
+      }
+      .strength-weakness {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="test-header">
+    <h1>🧠 Tes Pola Pikir & Logika</h1>
+    <div class="sub">25 soal pilihan ganda | Analisis 4 tipe berpikir</div>
+    <div class="progress-section">
+      <div class="progress-label">
+        <span>📋 Progress menjawab</span>
+        <span id="answeredCount">0</span><span>/25</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="questions-area" id="questionsContainer"></div>
+
+  <div class="submit-section">
+    <button class="submit-btn" id="submitBtn">✅ Selesai & Lihat Analisis</button>
+  </div>
+
+  <div id="resultArea"></div>
+  <footer>⭐ Setiap jawaban mencerminkan kecenderungan pola pikir Anda</footer>
+</div>
+
+<script>
+  // ==================== DATA 25 SOAL LENGKAP ====================
+  const QUESTIONS = [
+    {
+      id: 1,
+      text: "2, 4, 8, 16, ... angka selanjutnya adalah?",
+      options: ["18", "24", "32", "20"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 2,
+      text: "Jika semua A adalah B, dan beberapa B adalah C, maka...",
+      options: ["Semua A adalah C", "Beberapa A pasti C", "Tidak dapat disimpulkan", "Semua C adalah A"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 3,
+      text: "Saat menghadapi masalah kompleks, langkah pertama saya biasanya...",
+      options: ["Mencari data dan fakta", "Mengikuti insting", "Membuat rencana bertahap", "Mencari solusi kreatif"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 2 }
+    },
+    {
+      id: 4,
+      text: "Dalam tim, saya lebih sering berperan sebagai...",
+      options: ["Analis data", "Pengambil keputusan cepat", "Perencana strategi", "Ideator kreatif"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 0, safe: 0 }
+    },
+    {
+      id: 5,
+      text: "Jika 3 pekerja menyelesaikan proyek dalam 12 hari, berapa hari 6 pekerja?",
+      options: ["24 hari", "6 hari", "12 hari", "3 hari"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 6,
+      text: "Saya lebih mudah memahami konsep baru melalui...",
+      options: ["Data & statistik", "Pengalaman langsung", "Kerangka sistematis", "Analogi & cerita"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 0, safe: 0 }
+    },
+    {
+      id: 7,
+      text: "Manakah yang berbeda?",
+      options: ["Apel", "Pisang", "Wortel", "Jeruk"],
+      scores: { analytical: 3, intuitive: 0, strategic: 0, creative: 1, risk: 0, safe: 1 }
+    },
+    {
+      id: 8,
+      text: "Saat pengambilan keputusan penting, saya lebih mengutamakan...",
+      options: ["Logika & rasio", "Perasaan hati", "Analisis risiko jangka panjang", "Inspirasi momen"],
+      scores: { analytical: 3, intuitive: 0, strategic: 2, creative: 0, risk: 0, safe: 2 }
+    },
+    {
+      id: 9,
+      text: "Jika 5x - 3 = 12, maka nilai x adalah...",
+      options: ["2", "3", "4", "5"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 10,
+      text: "Saat ada peluang baru yang belum pasti, saya cenderung...",
+      options: ["Menganalisis dulu", "Langsung ambil", "Rencanakan matang", "Eksplorasi kreatif"],
+      scores: { analytical: 2, intuitive: 0, strategic: 2, creative: 1, risk: 1, safe: 0 }
+    },
+    {
+      id: 11,
+      text: "Deret: 3, 6, 11, 18, ... angka berikutnya?",
+      options: ["25", "27", "29", "31"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 12,
+      text: "Dalam menyelesaikan konflik, saya cenderung...",
+      options: ["Mencari fakta objektif", "Mengandalkan intuisi", "Membuat kerangka solusi", "Mencari pendekatan baru"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 0, safe: 1 }
+    },
+    {
+      id: 13,
+      text: "Semua mamalia bernapas dengan paru-paru. Paus adalah mamalia. Kesimpulan?",
+      options: ["Paus bernapas dengan paru-paru", "Paus bernapas dengan insang", "Paus bukan mamalia", "Tidak ada kesimpulan"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 14,
+      text: "Saat tekanan tinggi, saya biasanya...",
+      options: ["Menganalisis detail", "Bertindak cepat", "Tetap pada rencana", "Mencari solusi unik"],
+      scores: { analytical: 2, intuitive: 1, strategic: 3, creative: 1, risk: 1, safe: 0 }
+    },
+    {
+      id: 15,
+      text: "Jika A > B dan B > C, maka hubungan A dan C adalah...",
+      options: ["A < C", "A = C", "A > C", "Tidak bisa ditentukan"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 16,
+      text: "Saya lebih suka memecahkan masalah dengan cara...",
+      options: ["Sistematis & terukur", "Spontan & fleksibel", "Berencana & visioner", "Kreatif & out of the box"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 0, safe: 0 }
+    },
+    {
+      id: 17,
+      text: "Manakah yang merupakan bilangan prima?",
+      options: ["21", "33", "47", "51"],
+      scores: { analytical: 3, intuitive: 0, strategic: 0, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 18,
+      text: "Saat belajar hal baru, saya lebih suka...",
+      options: ["Membaca manual", "Langsung mencoba", "Membuat peta konsep", "Eksplorasi bebas"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 1, safe: 0 }
+    },
+    {
+      id: 19,
+      text: "Jika 2/3 dari suatu bilangan adalah 18, maka bilangan tersebut adalah...",
+      options: ["24", "27", "30", "33"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 20,
+      text: "Dalam jangka panjang, saya lebih fokus pada...",
+      options: ["Detail & akurasi", "Hasil cepat", "Visi besar", "Inovasi berkelanjutan"],
+      scores: { analytical: 2, intuitive: 1, strategic: 3, creative: 2, risk: 0, safe: 1 }
+    },
+    {
+      id: 21,
+      text: "Saat memulai proyek baru, saya lebih suka...",
+      options: ["Rencana detail", "Langsung action", "Analisis SWOT", "Brainstorming ide"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 1, risk: 1, safe: 0 }
+    },
+    {
+      id: 22,
+      text: "Saya cenderung mengambil risiko ketika...",
+      options: ["Data mendukung", "Insting berkata ya", "Ada rencana cadangan", "Ada potensi inovasi besar"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 3, risk: 2, safe: 0 }
+    },
+    {
+      id: 23,
+      text: "Jika 4 orang dapat membangun 4 meja dalam 4 jam, berapa jam untuk 8 orang membangun 8 meja?",
+      options: ["2 jam", "4 jam", "6 jam", "8 jam"],
+      scores: { analytical: 3, intuitive: 0, strategic: 1, creative: 0, risk: 0, safe: 1 }
+    },
+    {
+      id: 24,
+      text: "Kekuatan utama saya dalam tim adalah...",
+      options: ["Analisis data", "Keputusan cepat", "Perencanaan strategis", "Kreativitas"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 0, safe: 0 }
+    },
+    {
+      id: 25,
+      text: "Dalam 5 tahun ke depan, prioritas saya adalah...",
+      options: ["Menguasai keahlian teknis", "Membangun jaringan intuitif", "Mencapai target besar", "Menciptakan sesuatu baru"],
+      scores: { analytical: 2, intuitive: 1, strategic: 2, creative: 2, risk: 1, safe: 0 }
+    }
+  ];
+
+  // State: menyimpan jawaban user (index pilihan 0-3)
+  let userAnswers = new Array(25).fill(null);
+  let submitted = false;
+
+  // DOM Elements
+  const questionsContainer = document.getElementById('questionsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const resultArea = document.getElementById('resultArea');
+  const answeredCountSpan = document.getElementById('answeredCount');
+  const progressFill = document.getElementById('progressFill');
+
+  // Render semua soal
+  function renderQuestions() {
+    let html = '';
+    QUESTIONS.forEach((q, idx) => {
+      const savedAnswer = userAnswers[idx];
+      html += `
+        <div class="question-card" data-qidx="${idx}">
+          <div class="q-header">
+            <span class="q-num">Soal ${idx+1}/25</span>
+            <span class="status-badge ${savedAnswer !== null ? 'answered' : ''}">
+              ${savedAnswer !== null ? '✓ Terjawab' : '⭘ Belum'}
+            </span>
+          </div>
+          <div class="question-text">${escapeHtml(q.text)}</div>
+          <div class="options">
+      `;
+      q.options.forEach((opt, optIdx) => {
+        const isChecked = (savedAnswer === optIdx);
+        const letter = String.fromCharCode(65 + optIdx);
+        html += `
+          <div class="option ${isChecked ? 'selected' : ''}" data-qidx="${idx}" data-optidx="${optIdx}">
+            <input type="radio" name="q${idx}" id="q${idx}_${optIdx}" value="${optIdx}" ${isChecked ? 'checked' : ''}>
+            <label for="q${idx}_${optIdx}">
+              <span class="option-letter">${letter}.</span> ${escapeHtml(opt)}
+            </label>
+          </div>
+        `;
+      });
+      html += `</div></div>`;
+    });
+    questionsContainer.innerHTML = html;
+    
+    attachEventListeners();
+    updateProgress();
+  }
+
+  function attachEventListeners() {
+    for (let i = 0; i < 25; i++) {
+      const options = document.querySelectorAll(`.question-card[data-qidx="${i}"] .option`);
+      options.forEach(opt => {
+        const radio = opt.querySelector('input');
+        if (radio) {
+          radio.addEventListener('change', (e) => {
+            e.stopPropagation();
+            const qIdx = parseInt(opt.getAttribute('data-qidx'));
+            const optIdx = parseInt(opt.getAttribute('data-optidx'));
+            if (userAnswers[qIdx] !== optIdx) {
+              userAnswers[qIdx] = optIdx;
+              updateQuestionStyle(qIdx);
+              updateProgress();
+              if (submitted) {
+                submitted = false;
+                resultArea.innerHTML = '';
+              }
+            }
+          });
+        }
+        
+        opt.addEventListener('click', (e) => {
+          if (e.target.tagName !== 'INPUT') {
+            const radioBtn = opt.querySelector('input');
+            if (radioBtn && !radioBtn.checked) {
+              radioBtn.checked = true;
+              radioBtn.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          }
+        });
+      });
+    }
+  }
+
+  function updateQuestionStyle(qIdx) {
+    const container = document.querySelector(`.question-card[data-qidx="${qIdx}"]`);
+    const options = container.querySelectorAll('.option');
+    const statusBadge = container.querySelector('.status-badge');
+    const selectedIdx = userAnswers[qIdx];
+    
+    options.forEach((opt, idx) => {
+      if (idx === selectedIdx) {
+        opt.classList.add('selected');
+      } else {
+        opt.classList.remove('selected');
+      }
+    });
+    
+    if (selectedIdx !== null) {
+      statusBadge.classList.add('answered');
+      statusBadge.innerHTML = '✓ Terjawab';
+    } else {
+      statusBadge.classList.remove('answered');
+      statusBadge.innerHTML = '⭘ Belum';
+    }
+  }
+
+  function updateProgress() {
+    const answered = userAnswers.filter(a => a !== null).length;
+    answeredCountSpan.innerText = answered;
+    const percent = (answered / 25) * 100;
+    progressFill.style.width = `${percent}%`;
+  }
+
+  // Hitung hasil berdasarkan mapping skor
+  function calculateResults() {
+    let totalScores = {
+      analytical: 0,
+      intuitive: 0,
+      strategic: 0,
+      creative: 0,
+      risk: 0,
+      safe: 0
+    };
+    
+    for (let i = 0; i < 25; i++) {
+      const answerIdx = userAnswers[i];
+      if (answerIdx !== null) {
+        const question = QUESTIONS[i];
+        const scores = question.scores;
+        totalScores.analytical += scores.analytical;
+        totalScores.intuitive += scores.intuitive;
+        totalScores.strategic += scores.strategic;
+        totalScores.creative += scores.creative;
+        totalScores.risk += scores.risk || 0;
+        totalScores.safe += scores.safe || 0;
+      }
+    }
+    
+    // Hitung persentase
+    const grandTotal = totalScores.analytical + totalScores.intuitive + totalScores.strategic + totalScores.creative;
+    
+    let percentages = {
+      analytical: grandTotal > 0 ? (totalScores.analytical / grandTotal) * 100 : 0,
+      intuitive: grandTotal > 0 ? (totalScores.intuitive / grandTotal) * 100 : 0,
+      strategic: grandTotal > 0 ? (totalScores.strategic / grandTotal) * 100 : 0,
+      creative: grandTotal > 0 ? (totalScores.creative / grandTotal) * 100 : 0
+    };
+    
+    // Tentukan tipe dominan
+    let dominantType = 'Analytical Thinker';
+    let maxScore = totalScores.analytical;
+    if (totalScores.intuitive > maxScore) {
+      maxScore = totalScores.intuitive;
+      dominantType = 'Intuitive Thinker';
+    }
+    if (totalScores.strategic > maxScore) {
+      maxScore = totalScores.strategic;
+      dominantType = 'Strategic Thinker';
+    }
+    if (totalScores.creative > maxScore) {
+      maxScore = totalScores.creative;
+      dominantType = 'Creative Thinker';
+    }
+    
+    // Insight tambahan
+    let insights = [];
+    if (totalScores.risk > totalScores.safe) {
+      insights.push("⚡ Risk Taker - Berani mengambil keputusan dengan risiko tinggi");
+    } else if (totalScores.safe > totalScores.risk) {
+      insights.push("🛡️ Risk Averse - Cenderung memilih opsi yang aman dan terukur");
+    }
+    
+    if (totalScores.analytical > (grandTotal * 0.4)) {
+      insights.push("🔍 Detail Oriented - Sangat memperhatikan detail dan akurasi");
+    }
+    
+    return {
+      scores: totalScores,
+      percentages,
+      dominantType,
+      insights,
+      grandTotal
+    };
+  }
+
+  function getTypeDescription(type) {
+    const descriptions = {
+      'Analytical Thinker': {
+        strength: "Logis, sistematis, teliti",
+        weakness: "Overthinking - cenderung terlalu lama menganalisis"
+      },
+      'Intuitive Thinker': {
+        strength: "Cepat, spontan, berani ambil keputusan",
+        weakness: "Kurang analisis mendalam sebelum bertindak"
+      },
+      'Strategic Thinker': {
+        strength: "Fokus prioritas & efisiensi",
+        weakness: "Kadang terlalu kaku dan sulit beradaptasi"
+      },
+      'Creative Thinker': {
+        strength: "Fleksibel, penuh ide inovatif",
+        weakness: "Kurang terstruktur dalam eksekusi"
+      }
+    };
+    return descriptions[type] || descriptions['Analytical Thinker'];
+  }
+
+  function showResults() {
+    const allAnswered = userAnswers.every(ans => ans !== null);
+    if (!allAnswered) {
+      const answered = userAnswers.filter(a => a !== null).length;
+      alert(`⚠️ Anda baru menjawab ${answered} dari 25 soal. Harap jawab semua soal untuk melihat hasil analisis!`);
+      return false;
+    }
+    
+    const results = calculateResults();
+    const { scores, percentages, dominantType, insights, grandTotal } = results;
+    const typeInfo = getTypeDescription(dominantType);
+    
+    const resultHtml = `
+      <div class="result-card">
+        <div class="result-title">📊 Hasil Analisis Pola Pikir Kamu</div>
+        <div style="text-align: center;">
+          <div class="dominant-badge">🏆 Tipe Utama: ${dominantType}</div>
+        </div>
+        
+        <div class="type-grid">
+          <div class="type-item">
+            <div class="type-name"><span>🔍 Analytical Thinker</span> <span>${Math.round(percentages.analytical)}%</span></div>
+            <div class="percentage-bar-bg"><div class="percentage-fill" style="width: ${percentages.analytical}%; background: #3b82f6;">${Math.round(percentages.analytical)}%</div></div>
+          </div>
+          <div class="type-item">
+            <div class="type-name"><span>🌿 Intuitive Thinker</span> <span>${Math.round(percentages.intuitive)}%</span></div>
+            <div class="percentage-bar-bg"><div class="percentage-fill" style="width: ${percentages.intuitive}%; background: #10b981;">${Math.round(percentages.intuitive)}%</div></div>
+          </div>
+          <div class="type-item">
+            <div class="type-name"><span>⚙️ Strategic Thinker</span> <span>${Math.round(percentages.strategic)}%</span></div>
+            <div class="percentage-bar-bg"><div class="percentage-fill" style="width: ${percentages.strategic}%; background: #f59e0b;">${Math.round(percentages.strategic)}%</div></div>
+          </div>
+          <div class="type-item">
+            <div class="type-name"><span>🎨 Creative Thinker</span> <span>${Math.round(percentages.creative)}%</span></div>
+            <div class="percentage-bar-bg"><div class="percentage-fill" style="width: ${percentages.creative}%; background: #8b5cf6;">${Math.round(percentages.creative)}%</div></div>
+          </div>
+        </div>
+        
+        <div class="strength-weakness">
+          <div class="strength">
+            <strong>✅ Kelebihan:</strong><br>${typeInfo.strength}
+          </div>
+          <div class="weakness">
+            <strong>⚠️ Kelemahan:</strong><br>${typeInfo.weakness}
+          </div>
+        </div>
+        
+        ${insights.length > 0 ? `
+          <div class="insight-tags">
+            ${insights.map(insight => `<div class="insight-tag">${insight}</div>`).join('')}
+          </div>
+        ` : ''}
+        
+        <div class="desc-box">
+          <strong>💡 Rekomendasi Pengembangan Diri:</strong><br><br>
+          ${getRecommendation(dominantType)}
+        </div>
+      </div>
+    `;
+    
+    resultArea.innerHTML = resultHtml;
+    submitted = true;
+    resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return true;
+  }
+  
+  function getRecommendation(type) {
+    const recommendations = {
+      'Analytical Thinker': 'Kombinasikan analisis mendalam dengan tindakan cepat. Cobalah untuk tidak terlalu lama dalam proses analisis dan percayalah pada insting sesekali untuk keseimbangan.',
+      'Intuitive Thinker': 'Latih kemampuan analisis dengan meluangkan waktu untuk mengumpulkan data sebelum mengambil keputusan besar. Keseimbangan antara intuisi dan logika akan membuat Anda lebih efektif.',
+      'Strategic Thinker': 'Berikan ruang untuk fleksibilitas dan kreativitas dalam rencana Anda. Terkadang, rencana terbaik adalah yang bisa beradaptasi dengan perubahan.',
+      'Creative Thinker': 'Bangun sistem dan struktur untuk mengeksekusi ide-ide brilian Anda. Gunakan tools manajemen proyek untuk membantu mewujudkan inovasi menjadi kenyataan.'
+    };
+    return recommendations[type] || 'Teruslah mengembangkan kekuatan Anda dan perhatikan area yang perlu ditingkatkan untuk mencapai potensi maksimal.';
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  submitBtn.addEventListener('click', showResults);
+  
+  // Inisialisasi
+  renderQuestions();
+</script>
+</body>
+</html>
